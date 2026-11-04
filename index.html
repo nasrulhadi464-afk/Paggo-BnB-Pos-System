@@ -268,9 +268,10 @@ textarea.inp{resize:vertical;font:13px/1.5 var(--f-mono)}
 <div id="modal"></div>
 <div id="toast"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1071,4 +1072,116 @@ var A={
     putSet().then(function(){render(true);toast('Tetapan disimpan')}).catch(function(){});
   },
   genDemo:async function(){
-    var act=S.items.filter(function(
+    var act=S.items.filter(function(i){return i.on!==false});
+    if(!act.length){toast('Muatkan menu dahulu di tab Item');return}
+    function by(c){return act.filter(function(i){return i.cat===c})}
+    function r(n){return Math.floor(Math.random()*n)}
+    function pick(a){return a[r(a.length)]}
+    var now=new Date(),made=0;
+    toast('Menjana jualan contoh…');
+    for(var back=6;back>=0;back--){
+      var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-back),day=dkey(d);
+      var cnt=back===0?(now.getHours()<8?0:2+r(3)):6+r(6),times=[];
+      for(var i=0;i<cnt;i++){var h=back===0?7+r(Math.max(1,now.getHours()-6)):7+r(16),mi=r(60);if(back===0&&h===now.getHours())mi=r(Math.max(1,now.getMinutes()));times.push(h*60+mi)}
+      times.sort(function(a,b){return a-b});
+      for(var j=0;j<times.length;j++){
+        var lines=[],kind=r(100);
+        function ln(it,q){lines.push({id:it.id,n:it.n,cat:it.cat,p:Math.round(it.price*100),q:q})}
+        var dr=act.filter(function(i){return ['Kopi','Teh Hijau','Coklat','Susu Ais','Teh','Lemonade'].indexOf(i.cat)>=0}),fd=act.filter(function(i){return ['Piza','Pasta','Sampingan'].indexOf(i.cat)>=0});
+        if(kind<50&&dr.length){ln(pick(dr),1+r(2));if(fd.length&&r(3)===0)ln(pick(fd),1)}
+        else if(kind<85&&fd.length&&dr.length){ln(pick(fd),1+r(2));ln(pick(dr),1+r(2))}
+        else if(fd.length)ln(pick(fd),1);
+        else ln(pick(act),1);
+        var sub=sum(lines,function(l){return l.p*l.q}),tax=Math.round(sub*(+S.set.tax||0)/100),tot=sub+tax,m=pick(METHODS),rnd=m==='Tunai'?Math.round(tot/5)*5-tot:0,pay=tot+rnd;
+        var paid=m==='Tunai'?Math.ceil(pay/1000)*1000:pay,t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),Math.floor(times[j]/60),times[j]%60);
+        var sale={id:'demo'+uid(),no:(S.set.prefix||'PG')+'-'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+String(100+j).slice(1).padStart(3,'0'),
+          ts:t.getTime(),day:day,L:lines,sub:sub,disc:0,tax:tax,rnd:rnd,total:pay,pay:m,paid:paid,chg:paid-pay,note:'',status:'ok',demo:true};
+        try{await putSale(sale);made++}catch(e){return}
+      }
+    }
+    render(true);toast(made+' jualan contoh ditambah');
+  },
+  delDemo:async function(){
+    var ids=S.sales.filter(function(s){return s.demo}).map(function(s){return s.id});
+    try{for(var i=0;i<ids.length;i++)await removeSale(ids[i])}catch(e){return}
+    render(true);toast('Jualan contoh dipadam');
+  },
+  csv:function(){
+    var keys=periodKeys(),set={};keys.forEach(function(k){set[k]=1});
+    var rows=S.sales.filter(function(s){return set[s.day]}).sort(function(a,b){return a.ts-b.ts});
+    function q(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
+    var out=[['No resit','Tarikh','Masa','Pelanggan/Meja','Kaedah','Jumlah kecil','Diskaun','SST','Pembundaran','Jumlah','Status','Item'].map(q).join(',')];
+    rows.forEach(function(s){out.push([s.no,s.day,hm(s.ts),s.note,s.pay,(s.sub/100).toFixed(2),(s.disc/100).toFixed(2),(s.tax/100).toFixed(2),(s.rnd/100).toFixed(2),(s.total/100).toFixed(2),s.status==='void'?'Batal':'Sah',
+      s.L.map(function(l){return l.q+' x '+l.n}).join('; ')].map(q).join(','))});
+    if(!rows.length){toast('Tiada jualan untuk dimuat turun');return}
+    dl.save({filename:'jualan-paggo-'+keys[0]+'_'+keys[keys.length-1]+'.csv',data:'﻿'+out.join('\r\n')}).then(function(){toast('Fail disimpan')},function(e){if(!e||e.code!=='declined')toast('Muat turun tidak berjaya')});
+  }
+};
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-a]');if(!t)return;
+  var f=A[t.dataset.a];if(f){if(t.tagName==='A')return;f(t,e)}
+});
+document.addEventListener('input',function(e){
+  var t=e.target,k=t.dataset&&t.dataset.i;if(!k)return;
+  if(k==='q'){S.q=t.value;paintGrid()}
+  else if(k==='note'){S.note=t.value}
+  else if(k==='dval'){S.dval=t.value;paintTotals()}
+  else if(k==='tender'){S.tender=t.value;paintTotals()}
+});
+document.addEventListener('change',function(e){
+  var t=e.target,k=t.dataset&&t.dataset.c;if(!k||!t.value)return;
+  if(k==='qty'){setQty(t.dataset.id,t.value);return}
+  if(k==='hdate'){S.hdate=t.value;render(true)}
+  if(k==='rdate'){S.rdate=t.value;render(true)}
+});
+document.addEventListener('focusout',function(){setTimeout(function(){if(S.dirty&&!isTyping())render()},60)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();if(e.key==='Enter'&&e.target&&e.target.id==='pw')A.unlock()});
+window.addEventListener('hashchange',function(){S.live=/^#live/.test(location.hash);render(true)});
+document.addEventListener('visibilitychange',function(){if(document.hidden&&S.unlocked){S.unlocked=false;render(true)}});
+setInterval(function(){if(S.live||S.tab==='staf')render()},30000);
+
+async function init(){
+  loadLocal();render(true);
+
+  // Konfigurasi Firebase rasmi anda
+  var firebaseConfig = {
+    apiKey: "AIzaSyCHpJDc-HXnefNn8JEzZI6vhR3PySEbc5I",
+    authDomain: "paggo-bnb-pos.firebaseapp.com",
+    projectId: "paggo-bnb-pos",
+    storageBucket: "paggo-bnb-pos.firebasestorage.app",
+    appId: "1:920133836578:android:7d80adbd1bad67e0edcf7b"
+  };
+
+  try {
+    if (window.firebase) {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      db = firebase.firestore();
+    } else {
+      throw "Firebase gagal dimuatkan";
+    }
+  } catch(e) {
+    db = null;
+  }
+
+  try{dl=window.claude&&claude.use?await claude.use('downloads'):null}catch(e){dl=null}
+
+  if(db){
+    S.mode='awan';
+    S.items=[];
+    S.sales=[];
+    S.set=Object.assign({},DEF_SET);
+    subscribe();
+  } else {
+    S.mode='local';
+    try{if(!S.items.length&&!localStorage.getItem('paggo-init')){DEFAULT_MENU.forEach(function(m,i){S.items.push({id:m.id,n:m.n,cat:m.cat,price:m.price,on:true,o:i+1})});localStorage.setItem('paggo-init','1');saveLocal()}}catch(e){}
+    try{if(!S.stock.length&&!localStorage.getItem('paggo-init-stk')){DEFAULT_STOCK.forEach(function(m,i){S.stock.push(Object.assign({id:'st'+String(i+1).padStart(2,'0'),demo:true},m))});localStorage.setItem('paggo-init-stk','1');saveLocal()}}catch(e){}
+  }
+  render(true);
+}
+init();
+})();
+</script>
+
+</body></html>
