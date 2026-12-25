@@ -584,10 +584,20 @@ function ordCard(o){
     '<div class="li">'+o.L.map(function(l){return l.q+' × '+esc(l.n)}).join('<br>')+'</div>'+
     '<div class="acts"><button class="btn pri" data-a="ordPay" data-id="'+esc(o.id)+'">Bayar</button><button class="btn" data-a="ordPrint" data-id="'+esc(o.id)+'">Cetak bil</button><button class="btn bad ghost" data-a="ordDel" data-id="'+esc(o.id)+'">Padam</button></div></div>';
 }
+function paidCard(){
+  var list=S.sales.filter(function(s){return s.day===today()}).sort(function(a,b){return b.ts-a.ts});
+  return '<div class="card"><h2 style="margin-bottom:4px">Dah bayar hari ini</h2><p class="sub" style="margin:0 0 8px">Ketik untuk tengok atau cetak semula resit.</p>'+
+    (list.length?list.map(function(s){
+      var items=s.L.map(function(l){return l.q+' × '+l.n}).join(', ');
+      return '<button class="srow'+(s.status==='void'?' void':'')+'" data-a="sale" data-id="'+esc(s.id)+'"><span class="t">'+hm(s.ts)+'</span>'+
+        '<span class="m"><b>'+esc(s.note||items)+'</b><span>'+esc(s.no)+' · '+esc(s.pay)+(s.note?' · '+esc(items):'')+'</span></span>'+
+        '<span class="a">'+(s.status==='void'?'<span class="tag bad">Batal</span> ':'')+fmt(s.total)+'</span></button>';
+    }).join(''):'<p class="empty">Belum ada jualan hari ini.</p>')+'</div>';
+}
 function vOrders(){
   var list=S.orders.slice().sort(function(a,b){return a.ts-b.ts});
   return '<div class="stack"><div class="card"><h2 style="margin-bottom:4px">Belum bayar</h2><p class="sub mono" style="margin:0">'+list.length+' pesanan · '+fmt(sum(list,orderTotal))+'</p></div>'+
-    (list.length?list.map(ordCard).join(''):'<div class="card"><p class="empty">Tiada pesanan belum bayar. Di tab Jualan, tekan "Simpan pesanan" untuk simpan pesanan yang belum dibayar.</p></div>')+'</div>';
+    (list.length?list.map(ordCard).join(''):'<div class="card"><p class="empty">Tiada pesanan belum bayar. Di tab Jualan, tekan "Simpan pesanan" untuk simpan pesanan yang belum dibayar.</p></div>')+paidCard()+'</div>';
 }
 
 /* stock */
@@ -770,7 +780,7 @@ function showSale(id,confirm){
   if(confirm)acts='<p style="margin:0">Batalkan resit <b>'+esc(s.no)+'</b>? Jualan ini tidak lagi dikira dalam laporan.</p><div class="acts"><button class="btn bad" data-a="voidYes" data-id="'+esc(s.id)+'">Ya, batalkan</button><button class="btn" data-a="sale" data-id="'+esc(s.id)+'">Tidak</button></div>';
   else acts='<div class="acts"><button class="btn" data-a="copyRcpt" data-id="'+esc(s.id)+'">Salin resit</button>'+
     '<button class="btn" data-a="print" data-id="'+esc(s.id)+'">Cetak</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(receiptText(s))+'" style="text-decoration:none">WhatsApp</a></div>'+
-    '<div class="acts">'+(s.status==='void'?'':'<button class="btn bad ghost" data-a="voidAsk" data-id="'+esc(s.id)+'">Batalkan jualan</button>')+'<button class="btn pri" data-a="closeModal">Tutup</button></div>';
+    '<div class="acts">'+(s.status==='void'||!S.unlocked?'':'<button class="btn bad ghost" data-a="voidAsk" data-id="'+esc(s.id)+'">Batalkan jualan</button>')+'<button class="btn pri" data-a="closeModal">Tutup</button></div>';
   openModal(h+acts);
 }
 function itemForm(id){
