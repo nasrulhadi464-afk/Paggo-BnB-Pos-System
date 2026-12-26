@@ -254,6 +254,7 @@ textarea.inp{resize:vertical;font:13px/1.5 var(--f-mono)}
 .memb{display:grid;gap:8px;padding:10px;border:1px dashed var(--line);border-radius:10px}
 .mrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .mrow2{display:flex;gap:8px;margin-top:6px}.mrow2 .inp{flex:1;min-width:0}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.3}.chk input{margin-top:2px}
 .rcbox{display:grid;gap:8px;padding:10px;border:1px dashed var(--line);border-radius:10px}
 .rcr{display:grid;grid-template-columns:minmax(0,1fr) 76px 28px auto;gap:6px;align-items:center}
 .lv #hdr,.lv #nav{display:none}
@@ -289,12 +290,12 @@ var METHODS=['Tunai','QR / DuitNow','Kad','Pindahan Bank'];
 var DAYS=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
 var DAYS3=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
 var MONTHS=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
-var DEF_SET={name:'Paggo Brew & Bites',addr:'',phone:'',footer:'Terima kasih! Jumpa lagi.',tax:0,prefix:'PG',pw:32,auto:false,lon:true,lper:1,lneed:200,lval:10};
+var DEF_SET={name:'Paggo Brew & Bites',addr:'',phone:'',footer:'Terima kasih! Jumpa lagi.',tax:0,prefix:'PG',pw:32,auto:false,lon:true,lper:1,lneed:200,lval:10,bcMsg:'',bcFrom:0,wreg:'Hai {nama}! Terima kasih daftar kad setia {kedai}. Setiap RM{per} = 1 mata, kumpul {perlu} mata untuk diskaun RM{nilai}. Baki mata anda: {mata}.',wpay:'Terima kasih singgah {kedai}, {nama}! Anda dapat +{tambah} mata. Baki mata: {mata}. {status}'};
 var DEFAULT_MENU=[{"id":"kp01","n":"Iced Latte","cat":"Kopi","price":10},{"id":"kp02","n":"Hot Latte","cat":"Kopi","price":9},{"id":"kp03","n":"Spanish Latte","cat":"Kopi","price":11},{"id":"kp04","n":"Dirty Latte","cat":"Kopi","price":11},{"id":"kp05","n":"Americano Iced","cat":"Kopi","price":8},{"id":"kp06","n":"Hot Americano","cat":"Kopi","price":7},{"id":"kp07","n":"Mocha","cat":"Kopi","price":11},{"id":"kp08","n":"Pour Over","cat":"Kopi","price":15},{"id":"kp09","n":"Add Oat Milk","cat":"Kopi","price":2},{"id":"gt01","n":"Green Tea Latte","cat":"Teh Hijau","price":10},{"id":"gt02","n":"Green Tea Strawberry","cat":"Teh Hijau","price":12},{"id":"gt03","n":"Matcha Latte","cat":"Teh Hijau","price":11},{"id":"gt04","n":"Matcha Strawberry","cat":"Teh Hijau","price":13},{"id":"ck01","n":"Iced Chocolate","cat":"Coklat","price":9},{"id":"ck02","n":"Hot Chocolate","cat":"Coklat","price":8},{"id":"ck03","n":"Strawberry Chocolate","cat":"Coklat","price":12},{"id":"ms01","n":"Strawberry Milk","cat":"Susu Ais","price":12},{"id":"ms02","n":"Mango Milk","cat":"Susu Ais","price":12},{"id":"ms03","n":"Passion Fruits Milk","cat":"Susu Ais","price":12},{"id":"ms04","n":"Milk Iced","cat":"Susu Ais","price":5},{"id":"te01","n":"Tea O Iced","cat":"Teh","price":4},{"id":"te02","n":"Tea O Hot","cat":"Teh","price":3.5},{"id":"te03","n":"Teh Tarik Thermomix (Hot)","cat":"Teh","price":6},{"id":"te04","n":"Teh Tarik Thermomix (Iced)","cat":"Teh","price":6.5},{"id":"te05","n":"Mango Tea Iced","cat":"Teh","price":6},{"id":"te06","n":"Lemon Tea Iced","cat":"Teh","price":6},{"id":"te07","n":"Peach Tea Iced","cat":"Teh","price":6},{"id":"lm01","n":"Lemonade","cat":"Lemonade","price":7},{"id":"lm02","n":"Honey Lemonade","cat":"Lemonade","price":8},{"id":"lm03","n":"Lemonade Strawberry","cat":"Lemonade","price":10},{"id":"lm04","n":"Lemonade Lychee","cat":"Lemonade","price":10},{"id":"lm05","n":"Lemonade Passion Fruit","cat":"Lemonade","price":10},{"id":"lm06","n":"Lemonade Mango","cat":"Lemonade","price":10},{"id":"lm07","n":"Lemonade Pink Guava","cat":"Lemonade","price":10},{"id":"pz01","n":"Smokey Beef","cat":"Piza","price":28},{"id":"pz02","n":"Shabu Shabu","cat":"Piza","price":28},{"id":"pz03","n":"Pepperoni Chicken / Beef","cat":"Piza","price":25},{"id":"pz04","n":"Tuna","cat":"Piza","price":24},{"id":"pz05","n":"Pizza Mix (Pilih 2 Topping)","cat":"Piza","price":28},{"id":"ps01","n":"Carbonara Chicken","cat":"Pasta","price":13.9},{"id":"ps02","n":"Beef Bolognese","cat":"Pasta","price":13.9},{"id":"ps03","n":"Masak Lemak Chilli Padi (Smokey Beef)","cat":"Pasta","price":14.9},{"id":"ps04","n":"Aglio Olio Chicken","cat":"Pasta","price":13.9},{"id":"sd01","n":"Fries","cat":"Sampingan","price":7},{"id":"sd02","n":"Nugget","cat":"Sampingan","price":8},{"id":"sd03","n":"Chicken Tender with Fries","cat":"Sampingan","price":15},{"id":"sd04","n":"Mushroom Soup","cat":"Sampingan","price":5.9},{"id":"sd05","n":"Mushroom Soup with Garlic Bread","cat":"Sampingan","price":8.9},{"id":"sd06","n":"Garlic Bread","cat":"Sampingan","price":7},{"id":"sd07","n":"Cheezy Garlic Bread","cat":"Sampingan","price":9.5},{"id":"sd08","n":"Cheezy Garlic Bread with Fries","cat":"Sampingan","price":13.9},{"id":"sd09","n":"Cheezy Garlic Bread 12\"","cat":"Sampingan","price":20},{"id":"sd10","n":"Bun Bakar","cat":"Sampingan","price":3.9},{"id":"sd11","n":"Salad","cat":"Sampingan","price":13.9}];
 var DEFAULT_STOCK=[{"n":"Biji Kopi","cat":"Minuman","unit":"kg","qty":3,"min":2,"par":8,"cost":65},{"n":"Susu Segar","cat":"Minuman","unit":"liter","qty":12,"min":10,"par":40,"cost":7.5},{"n":"Susu Pekat Manis","cat":"Minuman","unit":"tin","qty":4,"min":6,"par":24,"cost":3.2},{"n":"Susu Oat","cat":"Minuman","unit":"liter","qty":2,"min":2,"par":6,"cost":14},{"n":"Serbuk Matcha","cat":"Minuman","unit":"pek","qty":2,"min":2,"par":6,"cost":55},{"n":"Serbuk Coklat","cat":"Minuman","unit":"kg","qty":1,"min":1,"par":3,"cost":28},{"n":"Sirap Strawberi","cat":"Minuman","unit":"botol","qty":1,"min":2,"par":6,"cost":14},{"n":"Puri Mangga","cat":"Minuman","unit":"botol","qty":3,"min":2,"par":6,"cost":16},{"n":"Lemon","cat":"Minuman","unit":"kg","qty":2,"min":2,"par":5,"cost":9},{"n":"Gula","cat":"Minuman","unit":"kg","qty":5,"min":3,"par":10,"cost":3},{"n":"Tepung Piza","cat":"Makanan","unit":"kg","qty":8,"min":5,"par":25,"cost":3.5},{"n":"Keju Mozzarella","cat":"Makanan","unit":"kg","qty":2,"min":3,"par":10,"cost":32},{"n":"Daging Smokey Beef","cat":"Makanan","unit":"kg","qty":1.5,"min":2,"par":8,"cost":45},{"n":"Ayam","cat":"Makanan","unit":"kg","qty":4,"min":3,"par":10,"cost":11},{"n":"Spageti","cat":"Makanan","unit":"kg","qty":3,"min":2,"par":8,"cost":6},{"n":"Kentang Goreng","cat":"Makanan","unit":"pek","qty":6,"min":4,"par":16,"cost":12},{"n":"Roti Bawang Putih","cat":"Makanan","unit":"pek","qty":5,"min":4,"par":12,"cost":6.5},{"n":"Nugget","cat":"Makanan","unit":"pek","qty":2,"min":3,"par":10,"cost":14},{"n":"Cawan Plastik 16oz","cat":"Bungkusan","unit":"pek","qty":6,"min":4,"par":12,"cost":11},{"n":"Penutup Cawan","cat":"Bungkusan","unit":"pek","qty":5,"min":4,"par":12,"cost":8},{"n":"Straw","cat":"Bungkusan","unit":"pek","qty":3,"min":2,"par":8,"cost":5},{"n":"Kotak Piza","cat":"Bungkusan","unit":"pek","qty":2,"min":2,"par":6,"cost":18}];
 var STK_CATS=['Minuman','Makanan','Bungkusan','Lain-lain'];
 var S={items:[],sales:[],orders:[],stock:[],staff:[],att:[],unlocked:false,live:/^#live/.test(location.hash),pm:today().slice(0,7),psid:'',editOrder:null,scat:'Semua',sneed:false,set:Object.assign({},DEF_SET),tab:'jual',cat:'Semua',q:'',cart:[],note:'',dtype:'rm',dval:'',
-  method:'Tunai',tender:'',cartOpen:false,hdate:today(),rper:'hari',rdate:today(),mode:'muat',dirty:false,gotItems:false,members:[],mem:null,redeem:false,memq:'',memn:'',memNew:false,mq:'',rc:[]};
+  method:'Tunai',tender:'',cartOpen:false,hdate:today(),rper:'hari',rdate:today(),mode:'muat',dirty:false,gotItems:false,members:[],mem:null,redeem:false,memq:'',memn:'',memNew:false,mq:'',rc:[],bcm:null,welcome:''};
 var db=null,auth=null,dl=null,toastT=null,unsubs=[];
 
 /* ---------- helpers ---------- */
@@ -369,6 +370,23 @@ function memOf(id){return S.members.find(function(m){return m.id===id})}
 function lper(){return Math.max(+S.set.lper||1,0.01)}
 function lneed(){return Math.max(Math.round(+S.set.lneed)||200,1)}
 function lval(){return Math.max(+S.set.lval||0,0)}
+function waLink(ph,text){return 'https://wa.me/'+ph+'?text='+encodeURIComponent(text)}
+function fillT(t,m,x){
+  x=x||{};var pts=x.mata!=null?x.mata:(m&&m.pts)||0;
+  var v={nama:(m&&m.n)||'pelanggan',mata:pts,kedai:S.set.name||'',tambah:x.tambah||0,per:lper(),perlu:lneed(),nilai:lval(),
+    status:pts>=lneed()?'Anda dah boleh tebus diskaun RM'+lval()+'!':'Lagi '+(lneed()-pts)+' mata untuk diskaun RM'+lval()+'.'};
+  return String(t||'').replace(/\{(\w+)\}/g,function(a,k){return k in v?v[k]:a});
+}
+function payMsg(sl){var m=memOf(sl.mem);return fillT(S.set.wpay,m,{mata:sl.pb==null?(m&&m.pts)||0:sl.pb,tambah:sl.earn||0})}
+function markSent(id){
+  var t=Date.now();
+  if(db)return guard(db.collection('members').doc(id).set({bcAt:t},{merge:true}));
+  var m=memOf(id);if(m)m.bcAt=t;saveLocal();return Promise.resolve();
+}
+function saveFile(name,data,type){
+  var b=new Blob([data],{type:type||'text/plain'}),u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},3000);
+}
 function putMember(m){
   upsert(S.members,m);
   if(db)return guard(db.collection('members').doc(m.id).set(strip(m)));
@@ -501,11 +519,13 @@ function memHTML(){
   if(m){
     var can=(m.pts||0)>=lneed();
     return '<div class="mrow"><div style="min-width:0"><b>'+esc(m.n||'Ahli setia')+'</b><div class="sub mono">'+esc(maskPh(m.ph))+' · '+(m.pts||0)+' mata</div></div><button class="btn sm ghost" data-a="memClear">Tukar</button></div>'+
+      (S.welcome===m.id?'<a class="btn pri" target="_blank" rel="noopener" style="text-decoration:none;text-align:center" href="'+esc(waLink(m.ph,fillT(S.set.wreg,m)))+'">Hantar WhatsApp sambutan</a>':'')+
       (can?'<button class="btn" style="width:100%" data-a="memRedeem" aria-pressed="'+S.redeem+'">'+(S.redeem?'Batal tebus':'Tebus '+lneed()+' mata = diskaun '+fmt(Math.round(lval()*100)))+'</button>':
         '<p class="sub" style="margin:0">Lagi '+(lneed()-(m.pts||0))+' mata untuk tebus diskaun '+fmt(Math.round(lval()*100))+'.</p>');
   }
   var h='<label class="f">Kad setia (no. telefon)<span class="mrow2"><input id="memq" class="inp" inputmode="tel" data-i="memq" placeholder="012-3456789" value="'+esc(S.memq)+'" autocomplete="off"><button class="btn" data-a="memFind">Cari</button></span></label>';
-  if(S.memNew)h+='<p class="sub" style="margin:0">Nombor belum berdaftar. Daftar sebagai ahli baharu?</p><span class="mrow2"><input id="memn" class="inp" data-i="memn" placeholder="Nama (pilihan)" value="'+esc(S.memn)+'" autocomplete="off"><button class="btn pri" data-a="memReg">Daftar</button></span>';
+  if(S.memNew)h+='<p class="sub" style="margin:0">Nombor belum berdaftar. Daftar sebagai ahli baharu?</p><span class="mrow2"><input id="memn" class="inp" data-i="memn" placeholder="Nama (pilihan)" value="'+esc(S.memn)+'" autocomplete="off"><button class="btn pri" data-a="memReg">Daftar</button></span>'+
+    '<label class="chk"><input type="checkbox" id="memc"> Pelanggan setuju terima mesej WhatsApp (promosi dan menu baharu)</label>';
   return h;
 }
 function paintMem(){var e=$('#mem');if(e)e.innerHTML=memHTML();paintTotals()}
@@ -677,19 +697,37 @@ function memListHTML(){
     .sort(function(a,b){return (b.last||b.ts||0)-(a.last||a.ts||0)});
   if(!L.length)return '<p class="empty">'+(S.members.length?'Tiada ahli sepadan.':'Belum ada ahli. Daftar di tab Jualan dengan memasukkan no. telefon pelanggan.')+'</p>';
   return L.slice(0,200).map(function(m){
-    return '<button class="srow" data-a="editMem" data-id="'+esc(m.id)+'" style="grid-template-columns:minmax(0,1fr) auto"><span class="m"><b>'+esc(m.n||'(tiada nama)')+'</b><span>'+esc(fullPh(m.ph))+' · '+(m.red||0)+' tebusan</span></span><span class="a">'+(m.pts||0)+' mata</span></button>';
+    return '<button class="srow" data-a="editMem" data-id="'+esc(m.id)+'" style="grid-template-columns:minmax(0,1fr) auto"><span class="m"><b>'+esc(m.n||'(tiada nama)')+'</b><span>'+esc(fullPh(m.ph))+' · '+(m.red||0)+' tebusan'+(m.ok?' · setuju promosi':'')+'</span></span><span class="a">'+(m.pts||0)+' mata</span></button>';
   }).join('')+(L.length>200?'<p class="sub">Menunjukkan 200 pertama. Guna carian.</p>':'');
 }
 function vAhli(){
   var tot=sum(S.members,function(m){return m.pts||0});
   return '<div class="stack" style="max-width:640px"><div class="card"><h2>Kad setia</h2><p class="sub mono" style="margin:4px 0 0">'+S.members.length+' ahli · '+tot+' mata belum ditebus</p>'+
     (S.set.lon===false?'<p class="sub" style="margin:8px 0 0;color:var(--bad)">Kad setia dimatikan di Tetapan.</p>':'')+'</div>'+
-    '<div class="card stack"><input class="inp" type="search" data-i="mq" placeholder="Cari nama / no. telefon" value="'+esc(S.mq)+'" autocomplete="off"><div id="mlist">'+memListHTML()+'</div></div></div>';
+    '<div class="card stack"><input class="inp" type="search" data-i="mq" placeholder="Cari nama / no. telefon" value="'+esc(S.mq)+'" autocomplete="off"><div id="mlist">'+memListHTML()+'</div></div>'+
+    '<div class="card stack"><h2>Siaran menu baharu</h2><p class="sub" style="margin:0">'+bcList().length+' ahli setuju terima mesej. Guna <b>{nama}</b> untuk nama pelanggan dan <b>{kedai}</b> untuk nama kedai. Tekan <b>Hantar</b> di setiap nama dan WhatsApp akan terbuka dengan mesej siap, tinggal tekan hantar.</p>'+
+    '<textarea id="bc-m" class="inp" rows="4" data-i="bcm" placeholder="Hai {nama}! Menu baharu di {kedai}: …">'+esc(bcText())+'</textarea>'+
+    '<div class="acts"><button class="btn pri" data-a="bcStart">Mula siaran baharu</button><button class="btn" data-a="bcCopy">Salin nombor</button><button class="btn" data-a="bcVcf">Muat turun kenalan</button></div>'+
+    '<div id="blist">'+bcListHTML()+'</div></div></div>';
+}
+function bcList(){return S.members.filter(function(m){return m.ok})}
+function bcText(){return S.bcm!=null?S.bcm:(S.set.bcMsg||'')}
+function bcListHTML(){
+  var L=bcList(),txt=bcText().trim(),from=+S.set.bcFrom||0;
+  if(!L.length)return '<p class="empty">Belum ada ahli yang setuju terima mesej. Tanda kotak persetujuan semasa daftar, atau di butiran ahli.</p>';
+  var done=function(m){return from&&m.bcAt&&m.bcAt>=from};
+  var n=L.filter(done).length;
+  L=L.slice().sort(function(a,b){return (done(a)?1:0)-(done(b)?1:0)||String(a.n||'').localeCompare(String(b.n||''))});
+  return '<p class="sub mono" style="margin:0 0 6px">Dihantar '+n+' / '+L.length+'</p>'+L.slice(0,300).map(function(m){
+    return '<div class="srow" style="grid-template-columns:minmax(0,1fr) auto"><span class="m"><b>'+esc(m.n||'(tiada nama)')+'</b><span>'+esc(fullPh(m.ph))+'</span></span>'+
+      (done(m)?'<span class="tag">✓ dihantar</span>':(txt?'<a class="btn sm pri" data-bcm="'+esc(m.id)+'" target="_blank" rel="noopener" style="text-decoration:none" href="'+esc(waLink(m.ph,fillT(txt,m)))+'">Hantar</a>':'<span class="sub">Tulis mesej dahulu</span>'))+'</div>';
+  }).join('');
 }
 function memForm(id){
   var m=memOf(id);if(!m)return;
   openModal('<h2>Ahli setia</h2><p class="sub mono" style="margin:0">'+esc(fullPh(m.ph))+' · jumlah mata terkumpul '+(m.life||0)+'</p>'+
     '<label class="f">Nama<input id="m-n" class="inp" value="'+esc(m.n||'')+'" autocomplete="off"></label>'+
+ '<label class="chk"><input type="checkbox" id="m-ok"'+(m.ok?' checked':'')+'> Setuju terima mesej WhatsApp (promosi)</label>'+
     '<label class="f">Mata sekarang<input id="m-p" class="inp" inputmode="numeric" value="'+(m.pts||0)+'"></label>'+
     '<div class="acts"><button class="btn pri" data-a="saveMem" data-id="'+esc(id)+'">Simpan</button><button class="btn" data-a="closeModal">Batal</button>'+
     '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+esc(m.ph)+'" style="text-decoration:none">WhatsApp</a>'+
@@ -821,6 +859,9 @@ function vSet(){
     '<label class="f">Kad setia<select id="s-lon" class="inp"><option value="1"'+(S.set.lon===false?'':' selected')+'>Hidup</option><option value="0"'+(S.set.lon===false?' selected':'')+'>Mati</option></select></label>'+
     '<div class="row2"><label class="f">RM berapa = 1 mata<input id="s-lper" class="inp" inputmode="decimal" value="'+esc(S.set.lper)+'"></label><label class="f">Mata untuk tebus<input id="s-lneed" class="inp" inputmode="numeric" value="'+esc(S.set.lneed)+'"></label></div>'+
     '<label class="f">Nilai diskaun bila tebus (RM)<input id="s-lval" class="inp" inputmode="decimal" value="'+esc(S.set.lval)+'"></label>'+
+    '<label class="f">Mesej WhatsApp selepas daftar<input id="s-wreg" class="inp" value="'+esc(S.set.wreg)+'"></label>'+
+    '<label class="f">Mesej WhatsApp selepas beli<input id="s-wpay" class="inp" value="'+esc(S.set.wpay)+'"></label>'+
+    '<p class="sub" style="margin:0">Boleh guna: {nama} {mata} {tambah} {kedai} {status} {per} {perlu} {nilai}</p>'+
     '<div class="acts"><button class="btn pri" data-a="saveSet">Simpan tetapan</button></div></div>'+
     '<div class="card stack"><h2>Printer Bluetooth</h2><p class="sub" style="margin:0">Hidupkan printer, dekatkan ke telefon, tekan Sambung dan pilih printer. Berfungsi dengan printer resit 58/80 mm jenis BLE dalam Chrome Android atau fail luar talian. Tidak berfungsi dalam halaman Claude kerana akses Bluetooth disekat.</p><div class="acts"><button class="btn" data-a="printConnect">Sambung printer</button><button class="btn" data-a="printTest">Cetak ujian</button></div></div>'+
     '<div class="card stack"><h2>Data</h2><p class="sub" style="margin:0">'+(S.mode==='awan'?'Jualan, item dan tetapan disimpan dalam talian dan dikongsi semua peranti yang membuka halaman ini. Hanya akaun yang log masuk boleh baca atau ubah data.':'Data disimpan dalam pelayar peranti ini sahaja. Buka halaman ini selepas log masuk untuk menyegerak antara peranti.')+'</p>'+
@@ -915,7 +956,7 @@ function showSale(id,confirm){
   var acts;
   if(confirm)acts='<p style="margin:0">Batalkan resit <b>'+esc(s.no)+'</b>? Jualan ini tidak lagi dikira dalam laporan.</p><div class="acts"><button class="btn bad" data-a="voidYes" data-id="'+esc(s.id)+'">Ya, batalkan</button><button class="btn" data-a="sale" data-id="'+esc(s.id)+'">Tidak</button></div>';
   else acts='<div class="acts"><button class="btn" data-a="copyRcpt" data-id="'+esc(s.id)+'">Salin resit</button>'+
-    '<button class="btn" data-a="print" data-id="'+esc(s.id)+'">Cetak</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(receiptText(s))+'" style="text-decoration:none">WhatsApp</a></div>'+
+    '<button class="btn" data-a="print" data-id="'+esc(s.id)+'">Cetak</button>'+(s.mem&&s.status!=='void'?'<a class="btn pri" target="_blank" rel="noopener" href="'+esc(waLink(s.mem,payMsg(s)))+'" style="text-decoration:none">WhatsApp mata</a>':'')+'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(receiptText(s))+'" style="text-decoration:none">WhatsApp</a></div>'+
     '<div class="acts">'+(s.status==='void'||!S.unlocked?'':'<button class="btn bad ghost" data-a="voidAsk" data-id="'+esc(s.id)+'">Batalkan jualan</button>')+'<button class="btn pri" data-a="closeModal">Tutup</button></div>';
   openModal(h+acts);
 }
@@ -1084,6 +1125,23 @@ var A={
   add:function(t){var it=S.items.find(function(x){return x.id===t.dataset.id});if(!it)return;addToCart(it,Math.round(it.price*100));paintCart()},
   inc:function(t){var l=S.cart.find(function(x){return x.id===t.dataset.id});if(l){l.q++;paintCart()}},
   dec:function(t){var l=S.cart.find(function(x){return x.id===t.dataset.id});if(!l)return;l.q--;if(l.q<=0)S.cart=S.cart.filter(function(x){return x!==l});if(!S.cart.length)S.cartOpen=false;paintCart();if(!S.cart.length){var c=$('#cart');if(c)c.classList.remove('open')}},
+  bcStart:function(){
+    var v=($('#bc-m').value||'').trim();if(!v){toast('Tulis mesej dahulu');return}
+    S.bcm=v;S.set=Object.assign({},S.set,{bcMsg:v,bcFrom:Date.now()});
+    putSet().then(function(){render(true);toast('Siaran baharu dimulakan')}).catch(function(){});
+  },
+  bcCopy:function(){
+    var L=bcList();if(!L.length){toast('Tiada ahli yang setuju');return}
+    var txt=L.map(function(m){return '+'+m.ph}).join('\n');
+    function fb(){openModal('<h2>Salin nombor</h2><textarea id="bt" class="inp" rows="10" readonly>'+esc(txt)+'</textarea><div class="acts"><button class="btn pri" data-a="closeModal">Tutup</button></div>');setTimeout(function(){var e=$('#bt');if(e){e.focus();e.select()}},30)}
+    try{navigator.clipboard.writeText(txt).then(function(){toast(L.length+' nombor disalin')},fb)}catch(e){fb()}
+  },
+  bcVcf:function(){
+    var L=bcList();if(!L.length){toast('Tiada ahli yang setuju');return}
+    var nm=(S.set.name||'Paggo').split(/\s+/)[0];
+    var v=L.map(function(m){return 'BEGIN:VCARD\r\nVERSION:3.0\r\nFN:'+nm+' '+String(m.n||('+'+m.ph)).replace(/[\r\n,;]/g,' ')+'\r\nTEL;TYPE=CELL:+'+m.ph+'\r\nEND:VCARD'}).join('\r\n')+'\r\n';
+    saveFile('ahli-setia.vcf',v,'text/vcard');toast(L.length+' kenalan dimuat turun');
+  },
   rcAdd:function(){S.rc.push({s:'',a:''});paintRc()},
   rcDel:function(t){S.rc.splice(+t.dataset.n,1);paintRc()},
   memFind:function(){
@@ -1094,8 +1152,8 @@ var A={
   },
   memReg:function(){
     var id=normPh(S.memq);if(!id){toast('Nombor telefon tidak sah');return}
-    var m={id:id,ph:id,n:(S.memn||'').trim(),pts:0,life:0,red:0,ts:Date.now()};
-    putMember(m).then(function(){S.mem=id;S.redeem=false;S.memNew=false;S.memq='';S.memn='';paintMem();toast('Ahli didaftarkan')}).catch(function(){});
+    var ce=$('#memc'),m={id:id,ph:id,n:(S.memn||'').trim(),pts:0,life:0,red:0,ts:Date.now(),ok:!!(ce&&ce.checked)};
+    putMember(m).then(function(){S.mem=id;S.welcome=id;S.redeem=false;S.memNew=false;S.memq='';S.memn='';paintMem();toast('Ahli didaftarkan')}).catch(function(){});
   },
   memClear:function(){S.mem=null;S.redeem=false;paintMem()},
   memRedeem:function(){S.redeem=!S.redeem;paintMem()},
@@ -1103,7 +1161,7 @@ var A={
   saveMem:function(t){
     var m=memOf(t.dataset.id);if(!m)return;var p=Math.round(num($('#m-p').value));
     if(!isFinite(p)||p<0){toast('Mata tidak sah');return}
-    var c=Object.assign({},m,{n:($('#m-n').value||'').trim(),pts:p});
+    var c=Object.assign({},m,{n:($('#m-n').value||'').trim(),pts:p,ok:$('#m-ok').checked});
     putMember(c).then(function(){closeModal();render(true);toast('Ahli disimpan')}).catch(function(){});
   },
   delMem:function(t){
@@ -1137,7 +1195,7 @@ var A={
       var eo=S.editOrder;S.editOrder=null;if(eo)removeOrder(eo).catch(function(){});
       if(mm)adjMem(mm.id,sale.earn-sale.red,sale.earn,sale.red?1:0).catch(function(){});
       if(sale.use)adjStock(sale.use,-1);
-      S.mem=null;S.redeem=false;S.memq='';S.memn='';S.memNew=false;
+      S.mem=null;S.redeem=false;S.memq='';S.memn='';S.memNew=false;S.welcome='';
       S.cart=[];S.note='';S.dval='';S.tender='';S.cartOpen=false;render(true);
       if(!S.sales.some(function(x){return x.id===sale.id}))S.sales.unshift(sale);
       showSale(sale.id);
@@ -1290,7 +1348,7 @@ var A={
   saveSet:function(){
     var tax=num($('#s-tax').value);
     S.set=Object.assign({},S.set,{name:($('#s-name').value||'').trim()||'Paggo Brew & Bites',addr:$('#s-addr').value.trim(),phone:$('#s-phone').value.trim(),
-      tax:tax>=0?tax:0,prefix:($('#s-prefix').value||'PG').trim().toUpperCase().replace(/[^A-Z0-9]/g,'')||'PG',footer:$('#s-footer').value.trim(),pw:+$('#s-pw').value===48?48:32,auto:$('#s-auto').value==='1',lon:$('#s-lon').value!=='0',lper:Math.max(num($('#s-lper').value)||1,0.01),lneed:Math.max(Math.round(num($('#s-lneed').value))||200,1),lval:Math.max(num($('#s-lval').value)||0,0)});
+      tax:tax>=0?tax:0,prefix:($('#s-prefix').value||'PG').trim().toUpperCase().replace(/[^A-Z0-9]/g,'')||'PG',footer:$('#s-footer').value.trim(),pw:+$('#s-pw').value===48?48:32,auto:$('#s-auto').value==='1',lon:$('#s-lon').value!=='0',lper:Math.max(num($('#s-lper').value)||1,0.01),lneed:Math.max(Math.round(num($('#s-lneed').value))||200,1),lval:Math.max(num($('#s-lval').value)||0,0),wreg:($('#s-wreg').value||'').trim()||DEF_SET.wreg,wpay:($('#s-wpay').value||'').trim()||DEF_SET.wpay});
     putSet().then(function(){render(true);toast('Tetapan disimpan')}).catch(function(){});
   },
   genDemo:async function(){
@@ -1340,6 +1398,10 @@ var A={
   }
 };
 document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-bcm]');
+  if(a){markSent(a.dataset.bcm).then(function(){setTimeout(function(){var l=$('#blist');if(l)l.innerHTML=bcListHTML()},500)}).catch(function(){})}
+});
+document.addEventListener('click',function(e){
   var t=e.target.closest('[data-a]');if(!t)return;
   var f=A[t.dataset.a];if(f){if(t.tagName==='A')return;f(t,e)}
 });
@@ -1350,6 +1412,7 @@ document.addEventListener('input',function(e){
   else if(k==='rca'){var r=S.rc[+t.dataset.n];if(r)r.a=t.value}
   else if(k==='memq'){S.memq=t.value;if(S.memNew){S.memNew=false;var mn=$('#memn');if(mn&&mn.closest('#mem')){var box=$('#mem');box.innerHTML=memHTML();var q=$('#memq');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}}}
   else if(k==='memn'){S.memn=t.value}
+  else if(k==='bcm'){S.bcm=t.value;var bl=$('#blist');if(bl)bl.innerHTML=bcListHTML()}
   else if(k==='mq'){S.mq=t.value;var ml=$('#mlist');if(ml)ml.innerHTML=memListHTML()}
   else if(k==='dval'){S.dval=t.value;paintTotals()}
   else if(k==='tender'){S.tender=t.value;paintTotals()}
